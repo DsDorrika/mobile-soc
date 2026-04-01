@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1.2 Понятие о МП | МобильныеSoC</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="header">
+  <a class="logo" href="../index.html">Мобильные<span>SoC</span></a>
+  <button class="nav-toggle" aria-label="Меню"><span></span><span></span><span></span></button>
+  <ul class="nav">
+    <li><a href="../index.html">Главная</a></li>
+    <li><a href="1-1.html">1.1 История</a></li>
+    <li><a href="1-2.html" class="active">1.2 Понятие</a></li>
+    <li><a href="1-3.html">1.3 Первые МП</a></li>
+    <li><a href="1-4.html">1.4 Современность</a></li>
+    <li><a href="conclusions.html">Выводы</a></li>
+    <li><a href="references.html">Литература</a></li>
+  </ul>
+</header>
+<div class="page-wrapper">
+<div class="content-layout">
+<main class="content-main">
+  <div class="content-breadcrumb">
+    <a href="../index.html">Главная</a><span>›</span><span>Глава 1</span><span>›</span><span>Раздел 1.2</span>
+  </div>
+  <h1>Понятие о МП мобильных систем<br><em>и их архитектурные особенности</em></h1>
+  <p class="section-subtitle">Что скрыто внутри современного смартфона</p>
+
+  <div class="content-section">
+    <h2>🔬 Что такое мобильный микропроцессор?</h2>
+    <p>Микропроцессор для мобильных систем — это <strong style="color:var(--clr-accent1)">целая экосистема на одном кристалле</strong>, где каждый мм² борется за каждый мВт. GPU, NPU, DSP, модем 5G/6G, контроллеры памяти — всё упаковано в <strong style="color:var(--clr-accent2)">систему-на-кристалле (SoC)</strong>.</p>
+  </div>
+
+  <div class="content-section">
+    <h2>⚡ Энергоэффективность — главный приоритет</h2>
+    <p>Настольные чипы: 100–300 Вт, активное охлаждение. Мобильные: <strong style="color:var(--clr-accent1)">3–8 Вт максимум</strong>, пассивное охлаждение через корпус. Измеряются в TOPS/W, а не в ГГц.</p>
+    <div class="facts-row">
+      <div class="fact-badge"><span class="value">3–8 Вт</span><span class="label">Мобильный SoC</span></div>
+      <div class="fact-badge"><span class="value">100–300 Вт</span><span class="label">Настольный CPU</span></div>
+      <div class="fact-badge"><span class="value">200 TOPS</span><span class="label">NPU флагманов 2026</span></div>
+    </div>
+  </div>
+
+  <div class="content-section">
+    <h2>🏗️ Состав современного SoC</h2>
+    <p>Сердцевина архитектуры — <strong style="color:var(--clr-accent1)">гетерогенные вычисления</strong>. Комбинация специализированных блоков:</p>
+
+    <!-- SoC КАРТОЧКИ -->
+    <div class="iblock iblock--cyan">
+      <h4 class="iblock__title iblock__title--accent2">Компоненты System-on-Chip</h4>
+      <div class="soc-grid">
+        <div class="soc-card soc-card--cpu">
+          <div class="soc-card__label soc-card__label--accent1">🔧 CPU</div>
+          <div class="soc-card__body"><strong>1–2 Big ядра:</strong> Oryon, Cortex-X (3–4 ГГц)<br><strong>4–6 Little ядер:</strong> Cortex-A78 (2 ГГц)<br><strong>Управление:</strong> big.LITTLE, DVFS</div>
+        </div>
+        <div class="soc-card soc-card--gpu">
+          <div class="soc-card__label soc-card__label--accent2">🎮 GPU</div>
+          <div class="soc-card__body"><strong>Adreno, Mali,</strong> Apple GPU<br><strong>1000+ ГФлопс</strong><br>Графика, видео, параллельные вычисления</div>
+        </div>
+        <div class="soc-card soc-card--npu">
+          <div class="soc-card__label soc-card__label--accent3">🧠 NPU</div>
+          <div class="soc-card__body"><strong>Hexagon, APU,</strong> Neural Engine<br><strong>150–250 TOPS</strong><br>Ускорение ИИ, on-device ML</div>
+        </div>
+        <div class="soc-card soc-card--dsp">
+          <div class="soc-card__label soc-card__label--accent4">🔊 DSP</div>
+          <div class="soc-card__body"><strong>TMS, Xtensa</strong><br><strong>100+ ГОП/с</strong><br>Аудио, сенсоры, обработка камеры</div>
+        </div>
+        <div class="soc-card soc-card--modem">
+          <div class="soc-card__label soc-card__label--accent1">📡 Модем</div>
+          <div class="soc-card__body"><strong>5G/6G, Wi-Fi 7,</strong> Bluetooth<br><strong>Интегрирован в SoC</strong><br>На одном кристалле — экономия энергии</div>
+        </div>
+        <div class="soc-card soc-card--memory">
+          <div class="soc-card__label soc-card__label--text">💾 Память</div>
+          <div class="soc-card__body"><strong>L1/L2 кэш</strong> на каждое ядро<br><strong>6–12 ГБ LPDDR5X</strong><br>Высокоскоростная оперативная память</div>
+        </div>
+      </div>
+      <div class="soc-bus-note">
+        <strong>💡 Все компоненты связаны системной шиной</strong> и управляются единым контролем: DVFS (масштабирование напряжения/частоты), power gating (отключение блоков), clock gating (гашение тактового сигнала).
+      </div>
+    </div>
+
+    <ul style="margin-top:18px">
+      <li><strong>CPU</strong> — 1–2 «больших» ядра + 4–6 энергоэффективных (big.LITTLE / DynamIQ)</li>
+      <li><strong>GPU</strong> (Adreno, Mali, Apple GPU) — графика, параллельные вычисления</li>
+      <li><strong>NPU</strong> (Hexagon, Neural Engine, APU) — до 150–250 TOPS в 2026</li>
+      <li><strong>DSP</strong> — аудио, камера, сенсоры реального времени</li>
+      <li><strong>Модем</strong> — 5G/6G, Wi-Fi 7, BT — интегрирован для экономии энергии</li>
+    </ul>
+  </div>
+
+  <div class="content-section">
+    <h2>⚙️ big.LITTLE и DynamIQ: интеллектуальное управление ядрами</h2>
+    <p>«Большие» ядра (Cortex-X / Oryon) берут тяжёлую работу, «маленькие» (Cortex-A) — фоновые задачи. DynamIQ — до 8–12 ядер в одном кластере с общим L3. Конфигурации 2026: <strong style="color:var(--clr-accent2)">1+5+4 или 2+6+4</strong>.</p>
+
+    <!-- BIG.LITTLE ДИАГРАММА -->
+    <div class="iblock iblock--violet">
+      <h4 class="iblock__title iblock__title--accent1">Как работает big.LITTLE</h4>
+      <div class="biglittle-grid">
+        <div class="biglittle-scenario">
+          <div class="biglittle-scenario__title biglittle-scenario__title--light">📱 Лёгкая нагрузка</div>
+          <div class="core-grid">
+            <div class="core-cell core-cell--active-little">
+              <span class="core-cell__check core-cell__check--on-l">✓</span>
+              <span class="core-cell__name">Little #1</span>
+              <span class="core-cell__watt">500 мВт</span>
+            </div>
+            <div class="core-cell core-cell--active-little">
+              <span class="core-cell__check core-cell__check--on-l">✓</span>
+              <span class="core-cell__name">Little #2</span>
+              <span class="core-cell__watt">500 мВт</span>
+            </div>
+            <div class="core-cell core-cell--off">
+              <span class="core-cell__check core-cell__check--off">✗</span>
+              <span class="core-cell__name">Big #1</span>
+              <span class="core-cell__watt">0 мВт</span>
+            </div>
+          </div>
+          <div class="biglittle-summary biglittle-summary--light">
+            <strong>Потребление: 1 Вт</strong><br>Фоновые задачи, музыка, соцсети
+          </div>
+        </div>
+        <div class="biglittle-scenario">
+          <div class="biglittle-scenario__title biglittle-scenario__title--heavy">🎮 Тяжёлая нагрузка</div>
+          <div class="core-grid">
+            <div class="core-cell core-cell--active-big">
+              <span class="core-cell__check core-cell__check--on-b">✓</span>
+              <span class="core-cell__name">Big #1</span>
+              <span class="core-cell__watt">3000 мВт</span>
+            </div>
+            <div class="core-cell core-cell--active-little">
+              <span class="core-cell__check core-cell__check--on-l">✓</span>
+              <span class="core-cell__name">Little #1</span>
+              <span class="core-cell__watt">500 мВт</span>
+            </div>
+            <div class="core-cell core-cell--off">
+              <span class="core-cell__check core-cell__check--off">✗</span>
+              <span class="core-cell__name">Little #2</span>
+              <span class="core-cell__watt">0 мВт</span>
+            </div>
+          </div>
+          <div class="biglittle-summary biglittle-summary--heavy">
+            <strong>Потребление: 3.5 Вт</strong><br>Игры, видеоредактирование
+          </div>
+        </div>
+      </div>
+      <div class="switching-note">
+        <div class="switching-note__title">⚡ Как происходит переключение:</div>
+        <div class="switching-note__body">
+          <strong>1. Планировщик ОС</strong> анализирует нагрузку каждые 10–100 мс<br>
+          <strong>2. DVFS-контроллер</strong> регулирует напряжение и частоту независимо для каждого ядра<br>
+          <strong>3. Миграция потоков</strong> без остановки (load balancing)<br>
+          <strong>4. Power gating</strong> полностью отключает неиспользуемые блоки
+        </div>
+      </div>
+    </div>
+
+    <p>Переключается мгновенно через: <strong>DVFS</strong> — масштабирование напряжения/частоты; <strong>Power gating</strong> — отключение целых блоков (0 В); <strong>Clock gating</strong> — гашение тактового сигнала в неактивных цепях.</p>
+  </div>
+
+  <div class="content-section">
+    <h2>🆚 ARM vs x86: архитектурные различия</h2>
+    <p><strong style="color:var(--clr-accent1)">x86</strong> — CISC, команды переменной длины, высокая производительность любой ценой.<br>
+    <strong style="color:var(--clr-accent2)">ARM</strong> — RISC, фиксированные команды, проще конвейер, выше TOPS/W.</p>
+    <div class="iblock iblock--cyan">
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th class="--left">Характеристика</th>
+              <th class="--c2">ARM</th>
+              <th class="--c1">x86/x64</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Архитектура</td><td class="--c-arm">RISC</td><td class="--c-x86">CISC</td></tr>
+            <tr><td>Длина инструкции</td><td class="--c-arm">32/64 бита (фикс.)</td><td class="--c-x86">1–15 байт (перем.)</td></tr>
+            <tr><td>Инструкций в наборе</td><td class="--c-arm">100–180</td><td class="--c-x86">1000+</td></tr>
+            <tr><td>Декодирование</td><td class="--c-arm">1–2 цикла</td><td class="--c-x86">3–5 циклов</td></tr>
+            <tr><td>Тепловыделение TDP</td><td class="--c-arm">3–8 Вт</td><td class="--c-x86">35–250 Вт</td></tr>
+            <tr><td>TOPS/W (ИИ)</td><td class="--c-arm-bold">50–150 TOPS/W</td><td class="--c-x86">5–30 TOPS/W</td></tr>
+            <tr><td>Охлаждение</td><td class="--c-arm">Пассивное</td><td class="--c-x86">Активное</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="highlight-box">
+    <p><strong>Итог:</strong> мобильный микропроцессор — не вычислительный блок, а система гаджета, где производительность рождается из умного сотрудничества разнородных ядер при строжайшей экономии энергии.</p>
+  </div>
+
+  <!-- КВИЗ -->
+  <div class="content-section quiz-block">
+    <h3 class="quiz-title quiz-title--accent4">📖 Проверь свои знания — Раздел 1.2</h3>
+    <div id="quiz-container">
+      <div class="quiz-question">
+        <div class="quiz-question__text">Что такое SoC?</div>
+        <div class="quiz-options">
+          <label class="quiz-label"><input type="radio" name="q1" value="a"> Тип оперативной памяти</label>
+          <label class="quiz-label"><input type="radio" name="q1" value="b"> Система-на-кристалле: CPU+GPU+NPU+модем на одном чипе</label>
+          <label class="quiz-label"><input type="radio" name="q1" value="c"> Операционная система</label>
+          <label class="quiz-label"><input type="radio" name="q1" value="d"> Протокол беспроводной связи</label>
+        </div>
+      </div>
+      <div class="quiz-question">
+        <div class="quiz-question__text">Сколько ватт потребляет типичный мобильный SoC?</div>
+        <div class="quiz-options">
+          <label class="quiz-label"><input type="radio" name="q2" value="a"> 50–100 Вт</label>
+          <label class="quiz-label"><input type="radio" name="q2" value="b"> 3–8 Вт</label>
+          <label class="quiz-label"><input type="radio" name="q2" value="c"> 0.1–0.5 Вт</label>
+          <label class="quiz-label"><input type="radio" name="q2" value="d"> 15–30 Вт</label>
+        </div>
+      </div>
+      <div class="quiz-question">
+        <div class="quiz-question__text">Что делает NPU в мобильном SoC?</div>
+        <div class="quiz-options">
+          <label class="quiz-label"><input type="radio" name="q3" value="a"> Управляет сетевым подключением</label>
+          <label class="quiz-label"><input type="radio" name="q3" value="b"> Ускоряет матричные операции нейросетей (ИИ-задачи)</label>
+          <label class="quiz-label"><input type="radio" name="q3" value="c"> Обрабатывает звук</label>
+          <label class="quiz-label"><input type="radio" name="q3" value="d"> Рендерит 3D-графику</label>
+        </div>
+      </div>
+      <div class="quiz-question">
+        <div class="quiz-question__text">В чём суть принципа big.LITTLE?</div>
+        <div class="quiz-options">
+          <label class="quiz-label"><input type="radio" name="q4" value="a"> Большой корпус — маленький аккумулятор</label>
+          <label class="quiz-label"><input type="radio" name="q4" value="b"> Мощные ядра для пиковой нагрузки + экономичные для фона</label>
+          <label class="quiz-label"><input type="radio" name="q4" value="c"> Два независимых процессора на разных платах</label>
+          <label class="quiz-label"><input type="radio" name="q4" value="d"> Разделение памяти по размеру кэша</label>
+        </div>
+      </div>
+      <button class="quiz-submit quiz-submit--green" data-correct="q1:b,q2:b,q3:b,q4:b">Проверить</button>
+      <div class="quiz-results">
+        <div class="quiz-results__heading">Результаты:</div>
+        <div class="quiz-results__score quiz-results__score--green"></div>
+        <div class="quiz-results__feedback"></div>
+        <button class="quiz-retry">Пройти ещё раз</button>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<aside class="content-sidebar">
+  <div class="video-card">
+    <div class="video-card-header"><div class="icon">▶</div><h4>Видео к разделу 1.2</h4></div>
+    <div class="video-embed-area" style="padding:0;background:#000;aspect-ratio:16/9">
+      <video width="100%" height="100%" controls style="width:100%;height:100%;">
+        <source src="../videos/1_2_основные.mp4" type="video/mp4">
+        Ваш браузер не поддерживает видео. Пожалуйста, обновите браузер.
+      </video>
+    </div>
+  <div class="sidebar-box">
+    <span class="sidebar-box__label sidebar-box__label--accent2">Состав SoC</span>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div class="soc-card soc-card--cpu" style="padding:10px 14px"><div class="soc-card__label soc-card__label--accent1" style="font-size:13px;margin-bottom:4px">🔧 CPU</div><div class="soc-card__body" style="font-size:11px">big.LITTLE / DynamIQ</div></div>
+      <div class="soc-card soc-card--gpu" style="padding:10px 14px"><div class="soc-card__label soc-card__label--accent2" style="font-size:13px;margin-bottom:4px">🎮 GPU</div><div class="soc-card__body" style="font-size:11px">Adreno / Mali / Apple</div></div>
+      <div class="soc-card soc-card--npu" style="padding:10px 14px"><div class="soc-card__label soc-card__label--accent3" style="font-size:13px;margin-bottom:4px">🧠 NPU</div><div class="soc-card__body" style="font-size:11px">до 250 TOPS</div></div>
+      <div class="soc-card soc-card--modem" style="padding:10px 14px"><div class="soc-card__label soc-card__label--accent1" style="font-size:13px;margin-bottom:4px">📡 Модем</div><div class="soc-card__body" style="font-size:11px">5G / Wi-Fi 7</div></div>
+      <div class="soc-card soc-card--dsp" style="padding:10px 14px"><div class="soc-card__label soc-card__label--accent4" style="font-size:13px;margin-bottom:4px">🔊 DSP</div><div class="soc-card__body" style="font-size:11px">Аудио и сенсоры</div></div>
+    </div>
+  </div>
+  <div class="sidebar-box">
+    <span class="sidebar-box__label sidebar-box__label--accent2">Содержание главы 1</span>
+    <nav class="page-nav">
+      <a href="1-1.html"><span class="num">1.1</span> История развития</a>
+      <a href="1-2.html" class="active"><span class="num">1.2</span> Понятие и архитектура</a>
+      <a href="1-3.html"><span class="num">1.3</span> Первые МП</a>
+      <a href="1-4.html"><span class="num">1.4</span> Современность</a>
+      <a href="conclusions.html"><span class="num">∑</span> Выводы</a>
+    </nav>
+  </div>
+</aside>
+</div>
+
+<div class="nav-pages">
+  <a href="1-1.html" class="nav-page-btn"><span class="arrow">←</span><div><span class="meta">Предыдущий</span><span class="title">1.1 История развития</span></div></a>
+  <a href="1-3.html" class="nav-page-btn next"><span class="arrow">→</span><div><span class="meta">Следующий</span><span class="title">1.3 Первые микропроцессоры</span></div></a>
+</div>
+<footer class="footer">
+  <span class="footer-brand">МобильныеSoC</span>
+  <span>Курсовая работа · Гриценко К.П. · ГУП · 2026</span>
+  <span>Раздел 1.2</span>
+</footer>
+</div>
+<script src="../js/main.js"></script>
+<script src="../js/theme.js"></script>
+<script src="../js/interactive.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Выводы по главе 1 | МобильныеSoC</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <a class="logo" href="../index.html">Мобильные<span>SoC</span></a>
+  <button class="nav-toggle" aria-label="Меню">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav">
+    <li><a href="../index.html">Главная</a></li>
+    <li><a href="1-1.html">1.1 История</a></li>
+    <li><a href="1-2.html">1.2 Понятие</a></li>
+    <li><a href="1-3.html">1.3 Первые МП</a></li>
+    <li><a href="1-4.html">1.4 Современность</a></li>
+    <li><a href="conclusions.html" class="active">Выводы</a></li>
+    <li><a href="references.html">Литература</a></li>
+  </ul>
+</header>
+
+<div class="page-wrapper">
+<div class="conclusions-layout">
+
+  <div class="content-breadcrumb">
+    <a href="../index.html">Главная</a>
+    <span>›</span>
+    <span>Глава 1</span>
+    <span>›</span>
+    <span>Выводы</span>
+  </div>
+
+  <h1 style="font-family:var(--ff-display);font-size:clamp(24px,4vw,48px);font-weight:900;letter-spacing:-0.03em;line-height:1.1;margin-bottom:12px;">
+    Выводы по <em style="font-style:normal;background:linear-gradient(135deg,var(--clr-accent1),var(--clr-accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">первой главе</em>
+  </h1>
+  <p style="color:var(--clr-muted);margin-bottom:56px;font-size:16px;">Смена парадигм в мобильной микроэлектронике</p>
+
+  <div class="highlight-box" style="margin-bottom:48px;">
+    <p style="font-size:16px;line-height:1.9;">
+      В первой главе проведён теоретический разбор эволюции микропроцессоров для мобильных систем — от самых ранних попыток до рынка 2026 года. Итог — не просто цепочка улучшений железа, а настоящая смена парадигмы: вычисления переходят от гонки за тактовой частотой к максимальной энергоэффективности при разумном использовании ресурсов.
+    </p>
+  </div>
+
+  <div class="conclusion-item">
+    <div class="conclusion-num">01</div>
+    <div class="conclusion-text">
+      <h3>Переход от настольных архитектур к специализированным мобильным решениям</h3>
+      <p>Отрасль болезненно отходила от копирования настольных архитектур — вспомните Intel 80386SL с его первыми робкими функциями энергосбережения — и пришла к тому, что ARM с его RISC-философией и врождённой тягой к минимальному потреблению стал безоговорочным лидером мобильного мира.</p>
+    </div>
+  </div>
+
+  <div class="conclusion-item">
+    <div class="conclusion-num">02</div>
+    <div class="conclusion-text">
+      <h3>SoC как новая системная философия</h3>
+      <p>Мобильный микропроцессор уже давно не CPU в классическом смысле. Это полноценная система-на-кристалле (SoC), где бок о бок живут высокопроизводительные ядра (big.LITTLE / DynamIQ), энергоэффективные ядра, мощные GPU, выделенные нейропроцессоры NPU, DSP и интегрированные модемы.</p>
+    </div>
+  </div>
+
+  <div class="conclusion-item">
+    <div class="conclusion-num">03</div>
+    <div class="conclusion-text">
+      <h3>Гетерогенная архитектура + механизмы управления энергией</h3>
+      <p>Именно эта гетерогенная «семья» в сочетании с отточенными механизмами — DVFS, power gating, clock gating — позволяет флагманским чипам 2026 года выдавать десятки TOPS на задачи ИИ прямо на устройстве, не выходя за рамки нескольких ватт общего потребления.</p>
+    </div>
+  </div>
+
+  <div class="conclusion-item">
+    <div class="conclusion-num">04</div>
+    <div class="conclusion-text">
+      <h3>Техпроцессы нового поколения меняют приоритеты разработчиков</h3>
+      <p>Переход на TSMC N2, Samsung SF2 и Intel 18A радикально меняет приоритеты: гонка за гигагерцами уходит в прошлое, главное — производительность на ватт. Инновации, как backside power delivery, помогают выжимать из кремния ещё больше при тех же или меньших потерях.</p>
+    </div>
+  </div>
+
+  <div class="conclusion-item">
+    <div class="conclusion-num">05</div>
+    <div class="conclusion-text">
+      <h3>Мобильная микроэлектроника — самостоятельная дисциплина</h3>
+      <p>Мобильные микропроцессоры выросли в самостоятельное направление микроэлектроники со своими жёсткими ограничениями по энергии, теплу и размерам. Традиционные курсы по архитектуре ВС, ориентированные на x86-мир, оставляют здесь ощутимый пробел.</p>
+    </div>
+  </div>
+
+  <div class="conclusion-item">
+    <div class="conclusion-num">06</div>
+    <div class="conclusion-text">
+      <h3>Фундамент для разработки ЭОР</h3>
+      <p>Материалы первой главы — это концептуальный фундамент для второй части: проектирования интерактивного образовательного модуля, который даст возможность не просто прочитать про гетерогенные SoC, а буквально «пощупать» их в действии, увидеть, как всё работает и почему именно так.</p>
+    </div>
+  </div>
+
+  <div style="margin-top:56px;padding:32px;background:var(--clr-surface);border:1px solid var(--clr-border);border-radius:var(--radius);">
+    <div style="font-family:var(--ff-display);font-size:11px;font-weight:700;color:var(--clr-accent2);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:16px;">Главный тезис</div>
+    <p style="font-size:17px;line-height:1.85;color:var(--clr-text);">
+      Производительность сегодня рождается не из одного сверхмощного ядра, а из умного, почти «оркестрового» распределения задач между разнородными блоками, каждый из которых делает именно то, для чего рождён. Не просто передать знания — а зажечь интерес к тому, как из кремниевой пластины рождается почти живая, умная вычислительная экосистема.
+    </p>
+  </div>
+
+</div>
+
+<div class="nav-pages">
+  <a href="1-4.html" class="nav-page-btn">
+    <span class="arrow">←</span>
+    <div><span class="meta">Предыдущий</span><span class="title">1.4 Современные тенденции</span></div>
+  </a>
+  <a href="references.html" class="nav-page-btn next">
+    <span class="arrow">→</span>
+    <div><span class="meta">Следующий</span><span class="title">Список литературы</span></div>
+  </a>
+</div>
+
+<footer class="footer">
+  <span class="footer-brand">МобильныеSoC</span>
+  <span>Курсовая работа · Гриценко К.П. · ГУП · 2026</span>
+  <span>Выводы по главе 1</span>
+</footer>
+</div>
+
+<script src="../js/main.js"></script>
+<script src="../js/theme.js"></script>
+</body>
+</html>

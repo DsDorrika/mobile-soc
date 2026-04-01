@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Микропроцессоры для мобильных систем</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <a class="logo" href="index.html">Мобильные<span>SoC</span></a>
+  <button class="nav-toggle" aria-label="Меню">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav">
+    <li><a href="index.html" class="active">Главная</a></li>
+    <li><a href="pages/1-1.html">1.1 История</a></li>
+    <li><a href="pages/1-2.html">1.2 Понятие</a></li>
+    <li><a href="pages/1-3.html">1.3 Первые МП</a></li>
+    <li><a href="pages/1-4.html">1.4 Современность</a></li>
+    <li><a href="pages/conclusions.html">Выводы</a></li>
+    <li><a href="pages/references.html">Литература</a></li>
+  </ul>
+</header>
+
+<div class="page-wrapper">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+
+    <div class="hero-content">
+      <div class="hero-tag">Курсовая работа · Архитектура ВС</div>
+      <h1>
+        <em>Микропроцессоры</em><br>
+        для мобильных систем
+      </h1>
+      <div class="hero-meta">
+        <div class="hero-meta-item"><span class="dot"></span> Гриценко Кирилл Павлович</div>
+        <div class="hero-meta-item"><span class="dot" style="background:var(--clr-accent2)"></span> 41 группа, 4 курс, физмат. факультет</div>
+        <div class="hero-meta-item"><span class="dot" style="background:var(--clr-accent4)"></span> ГУП, 2026</div>
+      </div>
+      <p class="hero-desc">
+        Исследование эволюции и архитектурных особенностей микропроцессоров для мобильных систем — от Intel 80386SL до нейропроцессоров на 2&nbsp;нм, обеспечивающих сотни TOPS на устройстве.
+      </p>
+      <div class="hero-actions">
+        <a href="pages/1-1.html" class="btn btn-primary">▶ Начать изучение</a>
+        <a href="pages/conclusions.html" class="btn btn-outline">Выводы главы 1</a>
+      </div>
+    </div>
+
+        <!-- Вводное видео -->
+    <div class="video-placeholder" style="padding:0;background:#000;">
+      <video width="100%" height="auto" controls style="width:100%;max-width:800px;">
+        <source src="videos/Введение.mp4" type="video/mp4">
+        Ваш браузер не поддерживает видео. Пожалуйста, обновите браузер.
+      </video>
+    </div>
+  </section>
+
+  <!-- АКТУАЛЬНОСТЬ -->
+  <section class="section" style="max-width:1300px; margin:0 auto;">
+    <div class="section-header">
+      <span class="section-tag">Актуальность исследования</span>
+      <h2 class="section-title">Почему это важно <span>сейчас</span></h2>
+    </div>
+
+    <div class="highlight-box">
+      <p style="font-size:16px; line-height:1.9;">
+        Стремительный технологический прогресс в области мобильных вычислений — переход на 3&nbsp;нм и 2&nbsp;нм техпроцессы, внедрение гетерогенных вычислений, специализированных ИИ-ускорителей — создаёт острую потребность в актуальных учебных материалах. Традиционные курсы по архитектуре ВС ориентированы преимущественно на классические x86-решения, оставляя ощутимый пробел в подготовке будущих специалистов.
+      </p>
+    </div>
+
+    <div class="facts-row">
+      <div class="fact-badge">
+        <span class="value">2 нм</span>
+        <span class="label">Современный техпроцесс TSMC N2</span>
+      </div>
+      <div class="fact-badge">
+        <span class="value">200+ TOPS</span>
+        <span class="label">NPU флагманов 2026 года</span>
+      </div>
+      <div class="fact-badge">
+        <span class="value">ARM</span>
+        <span class="label">Доминирующая архитектура мобильных СоК</span>
+      </div>
+      <div class="fact-badge">
+        <span class="value">SoC</span>
+        <span class="label">Система-на-кристалле — стандарт индустрии</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЗАДАЧИ -->
+  <section class="section" style="max-width:1300px; margin:0 auto; padding-top:0;">
+    <div class="section-header">
+      <span class="section-tag">Структура ресурса</span>
+      <h2 class="section-title">Основные задачи <span>и разделы</span></h2>
+    </div>
+
+    <div style="margin-bottom:16px; color:var(--clr-muted);">
+      Достижение цели курсовой работы предполагает решение следующих задач:
+    </div>
+
+    <div style="background:var(--clr-surface);border:1px solid var(--clr-border);border-radius:var(--radius);padding:28px;margin-bottom:40px;">
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div style="display:flex;gap:16px;align-items:flex-start;">
+          <span style="font-family:var(--ff-display);font-size:11px;font-weight:700;color:var(--clr-accent3);min-width:28px;padding-top:2px;">01</span>
+          <p style="color:var(--clr-muted);line-height:1.75;">Провести анализ исторического развития, классификации и современных архитектурных решений микропроцессоров, применяемых в мобильных устройствах</p>
+        </div>
+        <div style="display:flex;gap:16px;align-items:flex-start;">
+          <span style="font-family:var(--ff-display);font-size:11px;font-weight:700;color:var(--clr-accent3);min-width:28px;padding-top:2px;">02</span>
+          <p style="color:var(--clr-muted);line-height:1.75;">Разработать структуру и реализовать функциональный прототип электронного образовательного ресурса, визуализирующего ключевые этапы эволюции и особенности архитектур мобильных микропроцессоров</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cards-grid">
+      <a class="card" href="pages/1-1.html">
+        <span class="card-num">РАЗДЕЛ 1.1</span>
+        <h3>История развития микропроцессорных технологий</h3>
+        <p>От Intel 80386SL и ARM 610 до Apple A19 и Snapdragon 8 Elite Gen 5 на 2 нм техпроцессе.</p>
+        <div class="card-arrow">Читать → </div>
+      </a>
+      <a class="card" href="pages/1-2.html">
+        <span class="card-num">РАЗДЕЛ 1.2</span>
+        <h3>Понятие о МП мобильных систем и их архитектура</h3>
+        <p>Что такое SoC, гетерогенные вычисления, big.LITTLE, DVFS и как ARM отличается от x86.</p>
+        <div class="card-arrow">Читать → </div>
+      </a>
+      <a class="card" href="pages/1-3.html">
+        <span class="card-num">РАЗДЕЛ 1.3</span>
+        <h3>Первые микропроцессоры для мобильных платформ</h3>
+        <p>Palm Pilot, Newton MessagePad, Nokia 9000, Texas Instruments OMAP и первые Snapdragon.</p>
+        <div class="card-arrow">Читать → </div>
+      </a>
+      <a class="card" href="pages/1-4.html">
+        <span class="card-num">РАЗДЕЛ 1.4</span>
+        <h3>Современные архитектурные решения и тенденции</h3>
+        <p>Ангстрем-эра, нейроморфные чипы, RISC-V, backside power delivery и гонка за TOPS/W.</p>
+        <div class="card-arrow">Читать → </div>
+      </a>
+      <a class="card" href="pages/conclusions.html">
+        <span class="card-num">ВЫВОДЫ</span>
+        <h3>Выводы по первой главе</h3>
+        <p>Смена парадигм: от гонки за тактовой частотой к максимальной энергоэффективности.</p>
+        <div class="card-arrow">Читать → </div>
+      </a>
+      <a class="card" href="pages/references.html">
+        <span class="card-num">ИСТОЧНИКИ</span>
+        <h3>Список литературы</h3>
+        <p>15 источников: учебники, научные статьи, технические спецификации производителей.</p>
+        <div class="card-arrow">Перейти → </div>
+      </a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span class="footer-brand">МобильныеSoC</span>
+    <span>Курсовая работа · Гриценко К.П. · ГУП · 2026</span>
+    <span>Архитектура вычислительных систем</span>
+  </footer>
+
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/interactive.js"></script>
+</body>
+</html>
